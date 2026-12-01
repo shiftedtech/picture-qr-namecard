@@ -1,9 +1,8 @@
 BEGIN:VCARD
 VERSION:3.0
-N:;Kopi Corner;;;
-FN:Kopi Corner
-ORG:Kopi Corner (demo)
-TEL;TYPE=CELL:+6500000000
+N:;Sample Cafe;;;
+FN:Sample Cafe
+ORG:Sample Cafe (demo only)
 URL:https://example.com
-NOTE:Demo card
+NOTE:Demo card. Not a real business.
 END:VCARD

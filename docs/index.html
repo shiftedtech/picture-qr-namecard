@@ -7,31 +7,31 @@
 <meta name="description" content="Turn your logo into a QR code that saves your contact when scanned. How we built Namecard Studio, step by step, with the code.">
 <meta property="og:title" content="Your logo is the QR code">
 <meta property="og:description" content="A QR made from your picture that saves your contact. Process, code and a live builder.">
-<meta property="og:image" content="img/demo_qr.png">
+<meta property="og:image" content="https://shiftedtechsg.com/picture-qr-namecard/img/demo_qr.png">
+<link rel="canonical" href="https://shiftedtechsg.com/picture-qr-namecard/">
 <link rel="icon" href="img/demo_qr.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&family=Caveat:wght@600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="grain" aria-hidden="true"></div>
 
 <header class="nav">
-  <a class="brand" href="#top" aria-label="Picture QR home">
+  <a class="brand" href="#main" aria-label="Picture QR home">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="9" height="9" rx="2.5"/><rect x="14" y="1" width="9" height="9" rx="2.5"/><rect x="1" y="14" width="9" height="9" rx="2.5"/><circle cx="18.5" cy="18.5" r="3"/></svg>
     <span>picture<b>qr</b></span>
   </a>
   <nav>
     <a href="#sketch">Sketch</a><a href="#process">Process</a><a href="#build">Code</a><a href="#try">Try it</a><a href="#showcase">Results</a>
   </nav>
+  <button class="pause" id="pauseBtn" type="button" aria-pressed="false">Pause animations</button>
   <a class="gh" href="https://github.com/shiftedtech/picture-qr-namecard">
     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
     GitHub
   </a>
 </header>
 
-<main id="top">
+<main id="main" tabindex="-1">
 <!-- ============ HERO ============ -->
 <section class="hero">
   <div class="hero-copy">
@@ -39,20 +39,20 @@
     <h1 class="title" aria-label="Your logo is the QR code.">
       <span class="w">Your</span> <span class="w">logo</span> <span class="w">is</span> <span class="w">the</span> <span class="w hl">QR&nbsp;code.</span>
     </h1>
-    <p class="sub reveal">Scan it and your phone says <strong>“Add to Contacts”</strong>. No app, no link. Put it on your lock screen and hand your number to anyone in two seconds.</p>
+    <p class="sub reveal">Scan it with a phone camera and most phones offer <strong>“Add to Contacts”</strong>. No extra app and no website in between. Put it on your lock screen and share your contact by letting people scan your phone.</p>
     <div class="cta reveal">
       <a class="btn primary" href="#try">Make one now</a>
       <a class="btn ghost" href="#process">See how it's built</a>
     </div>
     <ul class="stats reveal">
       <li><b>3</b><span>Python scripts</span></li>
-      <li><b>0</b><span>servers needed</span></li>
+      <li><b>0</b><span>uploads in the builder</span></li>
       <li><b>H</b><span>error correction</span></li>
     </ul>
   </div>
   <figure class="morph reveal">
     <div class="morph-frame">
-      <canvas id="heroCanvas" width="414" height="414" aria-label="A coffee-cup logo turning into a working QR code"></canvas>
+      <canvas id="heroCanvas" width="414" height="414" role="img" aria-label="A sample café logo turning into a working QR code and back"></canvas>
       <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
       <div class="scanline" aria-hidden="true"></div>
     </div>
@@ -181,22 +181,22 @@
   <div class="head reveal">
     <p class="num">03</p>
     <h2>Build it from scratch</h2>
-    <p class="lede">Python 3, four small libraries, three scripts. This is the real code from the repo, trimmed to the parts that matter.</p>
+    <p class="lede">Python 3, five open-source libraries, three scripts. These are excerpts of the real code in the repo, trimmed to the parts that matter.</p>
   </div>
   <div class="code reveal">
     <div class="tabs" role="tablist" aria-label="Build steps">
-      <button role="tab" aria-selected="true" data-t="0">1 · Install</button>
-      <button role="tab" aria-selected="false" data-t="1">2 · vCard</button>
-      <button role="tab" aria-selected="false" data-t="2">3 · Weave</button>
-      <button role="tab" aria-selected="false" data-t="3">4 · Camera test</button>
-      <button role="tab" aria-selected="false" data-t="4">5 · Run it</button>
+      <button role="tab" aria-selected="true" data-t="0" id="tab0" aria-controls="pane0" tabindex="0">1 · Install</button>
+      <button role="tab" aria-selected="false" data-t="1" id="tab1" aria-controls="pane1" tabindex="-1">2 · vCard</button>
+      <button role="tab" aria-selected="false" data-t="2" id="tab2" aria-controls="pane2" tabindex="-1">3 · Weave</button>
+      <button role="tab" aria-selected="false" data-t="3" id="tab3" aria-controls="pane3" tabindex="-1">4 · Camera test</button>
+      <button role="tab" aria-selected="false" data-t="4" id="tab4" aria-controls="pane4" tabindex="-1">5 · Run it</button>
     </div>
     <div class="panes">
-<div class="pane on" role="tabpanel"><p class="why">Get the tools. <code>qrcode</code> builds the code, <code>pillow</code> and <code>numpy</code> handle the picture, <code>pyzbar</code> and OpenCV's WeChat reader do the testing.</p><pre><code>git clone https://github.com/shiftedtech/picture-qr-namecard
+<div class="pane on" role="tabpanel" id="pane0" aria-labelledby="tab0" tabindex="0"><p class="why">Get the tools. <code>qrcode</code> builds the code, <code>pillow</code> and <code>numpy</code> handle the picture, <code>pyzbar</code> and OpenCV's WeChat reader do the testing. All are open source.</p><pre><code>git clone https://github.com/shiftedtech/picture-qr-namecard
 cd picture-qr-namecard
 pip install qrcode pillow numpy pyzbar opencv-contrib-python-headless
 # pyzbar needs zbar:  apt install libzbar0   or   brew install zbar</code></pre></div>
-<div class="pane" role="tabpanel"><p class="why">A vCard is plain text with one field per line. Phones read it and offer “Add to Contacts”. Lines must end with <code>\r\n</code>.</p><pre><code>lines = ["BEGIN:VCARD", "VERSION:3.0",
+<div class="paneNone" role="tabpanel" id="pane1" aria-labelledby="tab1" tabindex="0"><p class="why">A vCard is plain text with one field per line. Phones read it and offer “Add to Contacts”. Lines must end with <code>\r\n</code>.</p><pre><code>lines = ["BEGIN:VCARD", "VERSION:3.0",
          f"N:;{name};;;", f"FN:{name}"]
 if phone: lines.append(f"TEL;TYPE=CELL:{phone}")
 if email: lines.append(f"EMAIL:{email}")
@@ -206,7 +206,7 @@ lines.append("END:VCARD")
 vcard = "\r\n".join(lines)
 open("payload.txt", "w", newline="").write(vcard)
 # keep it under ~200 characters for a clear picture</code></pre></div>
-<div class="pane" role="tabpanel"><p class="why">The heart of it. The picture is flattened to ink, accent and paper. Then every module gets its data dot in the centre, and the picture is softened only where it would confuse a camera.</p><pre><code>qr = qrcode.QRCode(error_correction=ERROR_CORRECT_H, border=0)
+<div class="paneNone" role="tabpanel" id="pane2" aria-labelledby="tab2" tabindex="0"><p class="why">The heart of it. The picture is flattened to ink, accent and paper. Then every module gets its data dot in the centre, and the picture is softened only where it would confuse a camera.</p><pre><code>qr = qrcode.QRCode(error_correction=ERROR_CORRECT_H, border=0)
 qr.add_data(vcard); qr.make(fit=True)
 M = np.array(qr.get_matrix(), bool); n = M.shape[0]
 
@@ -223,7 +223,7 @@ for r in range(n):
         else:         # light module: lift dark picture bits
             m = L < 170; blk[m] = blk[m]*(1-s) + PAPER*s
         blk[C0:C0+C, C0:C0+C] = want         # the data dot</code></pre></div>
-<div class="pane" role="tabpanel"><p class="why">Pretend to be a phone camera: shrink with averaging, blur, wash out the contrast, add noise, compress as a JPEG. Then try two readers.</p><pre><code>def camera(im, scale, blur):
+<div class="paneNone" role="tabpanel" id="pane3" aria-labelledby="tab3" tabindex="0"><p class="why">Pretend to be a phone camera: shrink with averaging, blur, wash out the contrast, add noise, compress as a JPEG. Then try two readers.</p><pre><code>def camera(im, scale, blur):
     x = im.resize((int(w*scale), int(h*scale)), Image.BOX)
     x = x.filter(ImageFilter.GaussianBlur(blur))
     a = np.array(x)*0.85 + 20 + rng.normal(0, 6, x.size[::-1])
@@ -234,7 +234,7 @@ for r in range(n):
 for ppm, blur in [(4, .8), (3, .8), (3, 1.2)]:
     shot = camera(im, ppm*(n+8)/w, blur)
     print(ppm, decode(shot) != [], wechat.detectAndDecode(shot)[0] != ())</code></pre></div>
-<div class="pane" role="tabpanel"><p class="why">Three commands. Then scan the result from your screen with an iPhone and an Android phone.</p><pre><code>python3 make_vcard.py --name "Kopi Corner" --phone +6591234567 \
+<div class="paneNone" role="tabpanel" id="pane4" aria-labelledby="tab4" tabindex="0"><p class="why">Three commands. Then scan the result from your screen with an iPhone and an Android phone before you print or share it.</p><pre><code>python3 make_vcard.py --name "Sample Cafe" \
     --url https://example.com -o payload.txt
 
 python3 picture_qr.py logo.png payload.txt qr.png
@@ -255,19 +255,19 @@ python3 camera_test.py qr.png payload.txt
   <div class="head reveal">
     <p class="num">04</p>
     <h2>Try it live</h2>
-    <p class="lede">The same method, running in your browser. Nothing is uploaded anywhere. Drop in a logo, type your details, and scan the result with your phone right now.</p>
+    <p class="lede">The same method, running in your browser. Your logo and details stay on your device: nothing is uploaded, stored or sent to us. Drop in a logo, type your details, and try scanning the result with your phone.</p>
   </div>
   <div class="lab reveal">
     <form id="labForm" class="lab-form" autocomplete="off">
       <label class="drop" id="drop">
         <input type="file" id="file" accept="image/*">
-        <img id="thumb" src="img/demo_logo.png" alt="">
-        <span><b>Drop your logo</b><br>or tap to choose. Square, bold logos work best.</span>
+        <img id="thumb" src="img/demo_logo.png" alt="Preview of the picture you chose">
+        <span><b>Choose your logo</b><br>Drop it here or press to pick a file. Only use a logo or picture you own or have permission to use.</span>
       </label>
       <div class="grid2">
-        <div><label for="fName">Name or brand</label><input id="fName" value="Kopi Corner"></div>
+        <div><label for="fName">Name or brand</label><input id="fName" value="Sample Cafe"></div>
         <div><label for="fOrg">Company</label><input id="fOrg" placeholder="optional"></div>
-        <div><label for="fPhone">Phone</label><input id="fPhone" value="+65 9123 4567" inputmode="tel"></div>
+        <div><label for="fPhone">Phone</label><input id="fPhone" placeholder="optional" inputmode="tel"></div>
         <div><label for="fEmail">Email</label><input id="fEmail" placeholder="optional" inputmode="email"></div>
       </div>
       <div><label for="fUrl">Website</label><input id="fUrl" value="https://example.com" inputmode="url"></div>
@@ -287,7 +287,7 @@ python3 camera_test.py qr.png payload.txt
         <button class="btn ghost" id="showV" type="button">Show vCard</button>
       </div>
       <pre class="vprev" id="vprev" hidden></pre>
-      <p class="tip">Scan it off this screen with your phone camera. You should see <b>Add to Contacts</b>. If it won't scan, raise Sturdiness.</p>
+      <p class="tip">Scan it off this screen with your phone camera; most phones offer <b>Add to Contacts</b>. If it won't scan, raise Sturdiness. Always test on two phones before printing. Provided as is, see the <a href="terms.html">terms</a>.</p>
     </div>
   </div>
 </section>
@@ -297,12 +297,12 @@ python3 camera_test.py qr.png payload.txt
   <div class="head reveal">
     <p class="num">05</p>
     <h2>The final product</h2>
-    <p class="lede">A lock-screen name card, a print-ready QR, and a promo for video. All built with the scripts above.</p>
+    <p class="lede">A lock-screen name card, a print-ready QR and a promo for video. The QR codes come from the scripts above; the layouts were designed on top.</p>
   </div>
   <div class="show">
-    <figure class="phone reveal"><div class="bezel"><img src="img/phone_fahmy.jpg" alt="Lock screen wallpaper with an avatar-head QR and the name Fahmy Mahamud"></div><figcaption>Lock-screen card</figcaption></figure>
+    <figure class="phone reveal"><div class="bezel"><img src="img/cstg_phone.jpg" alt="Lock-screen wallpaper: a QR code made from a cartoon avatar head, titled Career Shift Tech Guy"></div><figcaption>Lock-screen card</figcaption></figure>
     <figure class="tile reveal"><img src="img/avatar_qr.png" alt="Square QR code made from a cartoon avatar head"><figcaption>Avatar as the QR</figcaption></figure>
-    <figure class="tile reveal"><img src="img/demo_qr.png" alt="Square QR code made from a coffee-cup logo"><figcaption>Logo as the QR</figcaption></figure>
+    <figure class="tile reveal"><img src="img/demo_qr.png" alt="Square QR code made from a sample café logo"><figcaption>Logo as the QR</figcaption></figure>
     <figure class="wide reveal"><img src="img/promo.jpg" alt="Promo graphic: your namecard on your lock screen, with phones showing the QR and a contact saved screen"><figcaption>Promo for video, 1920×1080</figcaption></figure>
   </div>
 </section>
@@ -317,8 +317,9 @@ python3 camera_test.py qr.png payload.txt
 </main>
 
 <footer class="foot">
-  <span>MIT licence · built by <a href="https://github.com/shiftedtech">shiftedtech</a> · Career Shift Tech Guy</span>
-  <span>QR code is a registered trademark of DENSO WAVE INCORPORATED.</span>
+  <nav class="legal" aria-label="Legal"><a href="privacy.html">Privacy &amp; cookies</a><a href="terms.html">Terms of use</a><a href="terms.html#about">About &amp; contact</a><a href="terms.html#credits">Credits</a></nav>
+  <span>Made by shiftedtech (Career Shift Tech Guy). No cookies, no tracking. Code under the MIT licence.</span>
+  <span>QR Code is a registered trademark of DENSO WAVE INCORPORATED. Sample Café is a made-up demo brand.</span>
 </footer>
 
 <script src="vendor/qrcode.js"></script>

@@ -3,6 +3,16 @@
 const $ = s => document.querySelector(s);
 const K = 6;
 
+/* ---------- pause all motion (WCAG 2.2.2) ---------- */
+const pauseBtn = $("#pauseBtn");
+function setPaused(p) {
+  document.body.classList.toggle("paused", p);
+  pauseBtn.setAttribute("aria-pressed", p);
+  pauseBtn.textContent = p ? "Play animations" : "Pause animations";
+}
+pauseBtn.addEventListener("click", () => setPaused(!document.body.classList.contains("paused")));
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) setPaused(true);
+
 /* ---------- nav + reveal ---------- */
 const nav = $(".nav");
 addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 10), { passive: true });
@@ -59,7 +69,7 @@ function vcard(f) {
 /* ---------- hero: picture dissolving into code ---------- */
 (async function hero() {
   const cv = $("#heroCanvas"), ctx = cv.getContext("2d");
-  const text = vcard({ name: "Kopi Corner", org: "Kopi Corner (demo)", phone: "+6500000000", url: "https://example.com" });
+  const text = vcard({ name: "Sample Cafe", org: "Sample Cafe (demo only)", url: "https://example.com" });
   const { M, n } = PictureQR.makeMatrix(text);
   let img; try { img = await loadImage("img/demo_logo.png"); } catch (e) { return; }
   const pic = prepPicture(img, n, 0.8);
@@ -92,11 +102,13 @@ function vcard(f) {
   }
   const range = $("#morphRange");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let manualUntil = 0, start = performance.now();
+  let manualUntil = 0, start = performance.now(), pausedAt = 0;
   range.addEventListener("input", () => { manualUntil = performance.now() + 5000; draw(range.value / 1000 * 1.05); });
   if (reduce) { draw(1.05); range.value = 1000; return; }
   const CYCLE = 7000;
   (function loop(now) {
+    if (document.body.classList.contains("paused")) { if (!pausedAt) pausedAt = now; requestAnimationFrame(loop); return; }
+    if (pausedAt) { start += now - pausedAt; pausedAt = 0; }
     if (now > manualUntil) {
       const p = ((now - start) % CYCLE) / CYCLE;            // 0..1
       const t = p < 0.12 ? 0 : p < 0.5 ? (p - 0.12) / 0.38 * 1.05 : p < 0.78 ? 1.05 : (1 - (p - 0.78) / 0.22) * 1.05;
@@ -121,7 +133,7 @@ function hl(code) {
 }
 panes.forEach(p => { const c = p.querySelector("pre code"); c.dataset.raw = c.textContent; c.innerHTML = hl(c.textContent); });
 function show(i) {
-  tabs.forEach((t, j) => t.setAttribute("aria-selected", j === i));
+  tabs.forEach((t, j) => { t.setAttribute("aria-selected", j === i); t.tabIndex = j === i ? 0 : -1; });
   panes.forEach((p, j) => p.classList.toggle("on", j === i));
 }
 tabs.forEach((t, i) => {

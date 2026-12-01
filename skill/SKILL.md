@@ -5,7 +5,7 @@ description: Turn a photo of a name card, a website, a logo or pasted details in
 
 # Picture-QR Digital Name Card
 
-Personal rule for Fahmy: start every response to Fahmy with "Fahmy".
+Personal rule: if the owner has asked to be greeted by name, start every response with that name.
 
 The person sends any source (name card photo, website, Instagram, logo, flyer or typed details). You return phone wallpapers where **the QR code is made from the brand picture**, and scanning it opens **Add to Contacts** (a vCard), never a WhatsApp or website link unless asked.
 

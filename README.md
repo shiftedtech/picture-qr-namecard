@@ -1,6 +1,6 @@
 # Picture QR Name Card
 
-**Live page, process and in-browser builder:** https://shiftedtech.github.io/picture-qr-namecard/
+**Live page, process and in-browser builder:** https://shiftedtechsg.com/picture-qr-namecard/ (mirror: https://shiftedtech.github.io/picture-qr-namecard/)
 
 Turn a logo, avatar or picture into a QR code that **is** the picture, and that **saves your contact** when someone scans it.
 
@@ -8,7 +8,7 @@ Put it on your phone's lock screen. When someone asks for your number, they scan
 
 ![Logo before and after](examples/demo_before_after.png)
 
-*Left: a demo logo. Right: the same logo as a working QR that saves a contact.*
+*Left: a made-up demo logo (Sample Café is not a real business). Right: the same logo as a working QR that saves a contact.*
 
 ## What's inside
 
@@ -26,8 +26,8 @@ pip install qrcode pillow numpy pyzbar opencv-contrib-python-headless
 # pyzbar needs the zbar library: apt install libzbar0  /  brew install zbar
 
 # 1. The contact card
-python3 make_vcard.py --name "Kopi Corner" --phone +6591234567 \
-  --url https://example.com --note "Open daily 8am-5pm" -o payload.txt
+python3 make_vcard.py --name "Sample Cafe" --url https://example.com \
+  --note "Open daily 8am-5pm" -o payload.txt
 
 # 2. The picture QR
 python3 picture_qr.py logo.png payload.txt qr.png
@@ -52,7 +52,7 @@ The ink colour must be dark and the paper colour light. Gold, cyan or pastel can
 
 ![Avatar example](examples/avatar_qr.png)
 
-*A cartoon avatar head as a contact QR.*
+*The Career Shift Tech Guy avatar as a contact QR.*
 
 ## Why `camera_test.py` matters
 
@@ -79,6 +79,8 @@ Every square (module) of the QR is drawn as a 6 x 6 grid of picture cells. The 4
 
 ## License
 
-MIT. Use it for your own cards and your clients'.
+MIT. Use it for your own cards and your clients'. Only use logos you own or have permission to use. The tool is provided as is, without warranty: always test a QR on two phones before printing.
+
+The page in `docs/` self-hosts its fonts (SIL Open Font License) and bundles qrcode-generator (MIT); it sets no cookies and loads nothing from third parties.
 
 Made by [Career Shift Tech Guy](https://instagram.com/careershifttechguy) · [shiftedtech](https://github.com/shiftedtech)
