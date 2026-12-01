@@ -1,5 +1,7 @@
 # Picture QR Name Card
 
+**Live page, process and in-browser builder:** https://shiftedtech.github.io/picture-qr-namecard/
+
 Turn a logo, avatar or picture into a QR code that **is** the picture, and that **saves your contact** when someone scans it.
 
 Put it on your phone's lock screen. When someone asks for your number, they scan your phone and tap "Add to Contacts". No app and no link to open.
