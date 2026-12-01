@@ -69,7 +69,7 @@ function vcard(f) {
 /* ---------- hero: picture dissolving into code ---------- */
 (async function hero() {
   const cv = $("#heroCanvas"), ctx = cv.getContext("2d");
-  const text = vcard({ name: "Sample Cafe", org: "Sample Cafe (demo only)", url: "https://example.com" });
+  const text = vcard({ name: "Your Preferred Name", org: "Your Preferred Name (demo)", url: "https://example.com" });
   const { M, n } = PictureQR.makeMatrix(text);
   let img; try { img = await loadImage("img/demo_logo.png"); } catch (e) { return; }
   const pic = prepPicture(img, n, 0.8);

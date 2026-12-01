@@ -8,7 +8,7 @@ Put it on your phone's lock screen. When someone asks for your number, they scan
 
 ![Logo before and after](examples/demo_before_after.png)
 
-*Left: a made-up demo logo (Sample Café is not a real business). Right: the same logo as a working QR that saves a contact.*
+*Left: a made-up demo logo ("Your Preferred Name" is a placeholder, not a real business). Right: the same logo as a working QR that saves a contact.*
 
 ## What's inside
 
@@ -26,7 +26,7 @@ pip install qrcode pillow numpy pyzbar opencv-contrib-python-headless
 # pyzbar needs the zbar library: apt install libzbar0  /  brew install zbar
 
 # 1. The contact card
-python3 make_vcard.py --name "Sample Cafe" --url https://example.com \
+python3 make_vcard.py --name "Your Preferred Name" --url https://example.com \
   --note "Open daily 8am-5pm" -o payload.txt
 
 # 2. The picture QR

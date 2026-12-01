@@ -1,8 +1,8 @@
 BEGIN:VCARD
 VERSION:3.0
-N:;Sample Cafe;;;
-FN:Sample Cafe
-ORG:Sample Cafe (demo only)
+N:;Your Preferred Name;;;
+FN:Your Preferred Name
+ORG:Your Preferred Name (demo)
 URL:https://example.com
-NOTE:Demo card. Not a real business.
+NOTE:Demo card. Replace with your own details.
 END:VCARD

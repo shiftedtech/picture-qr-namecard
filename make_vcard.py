@@ -1,7 +1,7 @@
 """make_vcard.py - write a short vCard so scanning the QR offers "Add to Contacts".
 
 usage:
-  python3 make_vcard.py --name "Sample Cafe" --org "Sample Cafe" --title "Owner" \
+  python3 make_vcard.py --name "Your Preferred Name" --org "Your Preferred Name" --title "Owner" \
       --email hello@example.com --url https://example.com \
       --note "Open daily 8am-5pm" -o payload.txt
 
